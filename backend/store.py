@@ -85,9 +85,23 @@ def update_settings(patch: Dict[str, Any]) -> Dict[str, Any]:
         return get_settings(masked=True)
 
 
+def _normalize_project_paths(p: Dict[str, Any]) -> Dict[str, Any]:
+    fp = p.get("filePath")
+    if fp and not Path(fp).exists():
+        candidate = UPLOADS_DIR / Path(fp).name
+        if candidate.exists():
+            p["filePath"] = str(candidate)
+    tp = p.get("thumbPath")
+    if tp and not Path(tp).exists():
+        candidate = THUMBS_DIR / Path(tp).name
+        if candidate.exists():
+            p["thumbPath"] = str(candidate)
+    return p
+
+
 def list_projects() -> List[Dict[str, Any]]:
     with _LOCK:
-        projects = _read_json(PROJECTS_FILE, [])
+        projects = [_normalize_project_paths(p) for p in _read_json(PROJECTS_FILE, [])]
         return sorted(projects, key=lambda p: p.get("createdAt", 0), reverse=True)
 
 
@@ -95,7 +109,7 @@ def get_project(project_id: str) -> Optional[Dict[str, Any]]:
     with _LOCK:
         for p in _read_json(PROJECTS_FILE, []):
             if p.get("id") == project_id:
-                return p
+                return _normalize_project_paths(p)
         return None
 
 
