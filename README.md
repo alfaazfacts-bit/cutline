@@ -1,5 +1,7 @@
 # Cutline — Local-First AI Video Clipping Studio
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/alfaazfacts-bit/cutline)
+
 Turn long podcasts, interviews, and YouTube links into vertical shorts with animated word-by-word captions, smart reframing, waveform trimming, and watermark-free MP4 exports.
 
 ## Requirements

@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: cutline-studio
+    runtime: docker
+    plan: free
+    autoDeployTrigger: off
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "10000"
